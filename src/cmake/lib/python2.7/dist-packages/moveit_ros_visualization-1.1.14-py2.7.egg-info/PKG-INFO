@@ -1,0 +1,10 @@
+Metadata-Version: 1.2
+Name: moveit-ros-visualization
+Version: 1.1.14
+Summary: Components of MoveIt that offer visualization
+Home-page: http://moveit.ros.org
+Author: Ioan Sucan <isucan@google.com>, Dave Coleman <dave@picknik.ai>, Sachin Chitta <robot.moveit@gmail.com>
+Maintainer: Jon Binney <jon.binney@gmail.com>, Michael Ferguson <mferguson@fetchrobotics.com>, MoveIt Release Team <moveit_releasers@googlegroups.com>
+License: BSD
+Description: UNKNOWN
+Platform: UNKNOWN

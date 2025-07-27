@@ -1,0 +1,6 @@
+# Ignore build and devel directories (ROS/Catkin)
+/build
+/devel
+
+# Ignore VSCode settings
+/.vscode

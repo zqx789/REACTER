@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>traj_optimize</name>
+  <version>0.0.0</version>
+  <description>The traj_optimize package</description>
+  <maintainer email="zouqingxiao@163.com">aaa</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>roscpp</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>visualization_msgs</build_depend>
+  <build_depend>uav_utils</build_depend>
+  <build_depend>path_planning</build_depend>
+
+  <build_export_depend>roscpp</build_export_depend>
+  <build_export_depend>std_msgs</build_export_depend>
+  <build_export_depend>geometry_msgs</build_export_depend>
+  <build_export_depend>visualization_msgs</build_export_depend>
+  <build_export_depend>uav_utils</build_export_depend>
+  <build_export_depend>path_planning</build_export_depend>
+
+  <exec_depend>roscpp</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>uav_utils</exec_depend>
+  <exec_depend>path_planning</exec_depend>
+
+  <export>
+  </export>
+</package>

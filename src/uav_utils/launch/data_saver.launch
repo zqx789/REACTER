@@ -1,0 +1,5 @@
+<launch>
+    <node name="data_saver_node" pkg="uav_utils" type="data_saver_node" output="screen">
+        <remap from="float_topic" to="/relative_angle"/>
+    </node>
+</launch>

@@ -1,0 +1,80 @@
+<launch>
+     <include file="$(find track_manager)/launch/target_drone_fly.launch"/>  
+
+     <!-- 发布环境静态障碍物 -->
+     <node pkg="mockamap" type="mockamap_node" name="mockamap_node" output="screen">
+          <param name="seed" type="int" value="1500"/>                   <!-- 1024 -->
+          <param name="sensing_range" type="double" value="5.0"/>
+          <param name="update_freq" type="double" value="1.0"/>
+          <param name="resolution" type="double" value="0.15"/>
+          <param name="x_length" type="int" value="30"/>
+          <param name="y_length" type="int" value="15"/>
+          <param name="z_length" type="int" value="5"/>
+          <param name="type" type="int" value="1"/>
+          <param name="complexity"    type="double" value="0.025"/>      <!-- 障碍物密度,值越大越密集-->
+          <param name="fill"          type="double" value="0.026"/>
+          <param name="fractal"       type="int"    value="2"/>          <!-- 颗粒细小程度,越大越细小 --> 
+          <param name="attenuation"   type="double" value="0.4"/>
+          <remap from="/mock_map"    to="/manual_global_cloud"/>
+     </node>
+
+     <node pkg="traj_server" name="traj_server" type="traj_server" output="screen" required="true">
+          <remap from="~trajectory"             to="poly_trajectory"/>        <!--in--> 
+          <remap from="~position_cmd"           to="position_cmd"/>           <!--out--> 
+     </node>
+
+     <!--节点名称target_manager  nodelet操作类型为创建nodelet manager,所以参数类型为manager-->
+     <node pkg="nodelet" type="nodelet" name="manager" args="manager" output="screen">  
+          <param name="num_worker_threads" value="16"/>
+     </node>
+
+     <!-- rviz中无人机控制程序,接受轨迹优化生成的PositionCommand信息,通过动力学计算输出推力f和姿态,即so3cmd -->
+     <node pkg="nodelet" type="nodelet" name="so3_controller" args="load so3_controller/Nodelet manager" output="screen">
+          <rosparam file="$(find uav_simulator)/config/so3_controller.yaml"/>
+          <remap from="~position_cmd"      to="position_cmd"/>                   <!-- in -->
+          <remap from="~odom"              to="odom"/>                           <!-- in -->
+          <remap from="~imu"               to="imu" />                           <!-- in -->
+          <remap from="~so3cmd"            to="so3cmd"/>                         <!-- out -->
+     </node>
+
+     <!-- 后面这些结点依次bond到manager上 -->
+     <!-- rviz中模拟无人机节点,接收so3cmd控制信号,产生odom和imu信息 -->
+     <node pkg="nodelet" type="nodelet" name="so3_quadrotor" args="load so3_quadrotor/Nodelet manager" output="screen">
+          <rosparam file="$(find uav_simulator)/config/so3_quadrotor.yaml"/>
+          <param name="init_x"             value="0.0" />
+          <param name="init_y"             value="0.0" />
+          <param name="init_z"             value="1.2" />
+          <remap from="~so3cmd"            to="so3cmd"/>                           <!-- in -->
+          <remap from="~odom"              to="odom"/>                             <!-- out -->
+          <remap from="~imu"               to="imu" />                             <!-- out -->
+          <remap from="~vis"               to="vis"/>
+     </node>
+
+     <node pkg="nodelet" type="nodelet" name="local_sensing" args="load local_sensing/Nodelet manager" output="screen">
+          <remap from="~global_map"        to="manual_global_cloud"/>                <!-- in  -->
+          <remap from="~odometry"          to="odom"/>                               <!-- in  -->  
+          <remap from="~depth"             to="depth"/>                              <!-- out -->
+          <remap from="~rendered_pcl"      to="rendered_pcl"/>                       <!-- out -->
+     </node>
+
+     <node pkg="track_manager" type="track_manager_node" name="track_manager" output="screen">
+          <rosparam file="$(find track_manager)/config/track_manager.yaml" command="load" ns="/"/>
+          <remap from="~depth"             to="depth"/>                              <!-- in -->            
+          <remap from="~odom"              to="odom"/>                               <!-- in -->
+          <remap from="~global_cloud"      to="/manual_global_cloud"/>               <!-- in -->
+          <remap from="~poly_trajectory"   to="poly_trajectory"/>                    <!-- out-->                   
+     </node>
+
+     <!-- 可视化程序节点 -->
+     <node pkg="odom_visualization" name="odom_visualization" type="odom_visualization" output="screen">
+          <remap from="~odom"              to="odom" />
+          <param name="robot_scale"        value="0.002"/>
+     </node>
+      
+     <node name="tracking_dist_plot" pkg="rqt_plot" type="rqt_plot" args="/tracking_dist"/>
+     <node name="xi_plot" pkg="rqt_plot" type="rqt_plot" args="/xi"/>
+
+     <node name="rviz" pkg="rviz" type="rviz" args="-d $(find track_manager)/config/reacter.rviz" />
+
+
+</launch>

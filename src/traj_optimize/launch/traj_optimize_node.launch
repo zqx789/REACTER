@@ -1,0 +1,11 @@
+<launch>
+      <node pkg="traj_optimize" type="test_optimize" name="traj_optimize" output="screen">             
+        <rosparam file="$(find traj_optimize)/config/track_manager.yaml" command="load" ns="/"/>
+      </node>
+<!--       
+      <node name="pos_vel_plot" pkg="rqt_plot" type="rqt_plot" args="/traj_optimize/speed">
+      </node> -->
+
+      <node name="rviz" pkg="rviz" type="rviz" args="-d $(find traj_optimize)/config/traj_optimize.rviz" />
+
+</launch>

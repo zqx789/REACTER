@@ -1,0 +1,13 @@
+<launch>
+    <node pkg="map_generator1" name="random_map_sensing" type="manual_map_generating" output="screen" required="true">
+         <param name="sensing/radius" value="3.0" />
+         <remap from="~odometry"     to="odom" />                       <!-- in -->
+         <remap from="~manual_global_cloud" to="/voxel_map"/>           <!-- out -->
+    </node>
+    
+    <node pkg="gcopter" name="test_gco" type="test_gco" output="screen" required="true">
+    </node>
+    
+     <node name="rviz" pkg="rviz" type="rviz" output="log" args="-d $(find map_generator1)/config/pointcloud.rviz" />
+
+</launch>

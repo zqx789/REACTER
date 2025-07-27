@@ -1,0 +1,228 @@
+#[common_use]
+/common_use/map_size_x:               50.0
+
+/common_use/map_size_y:               50.0
+
+/common_use/map_size_z:               7.0
+
+/common_use/resolution:               0.15
+
+/common_use/sensing_range:            5.5               #/local_sensing/sensing_horizon, /map_ros/depth_filter_maxdist, /sdf_map/max_ray_length, /odom_visualization/max_dis_
+
+/common_use/cx:                       321.04638671875   #水平FOV 约为 72.6197°,垂直FOV 约为 63.2587°
+
+/common_use/cy:                       243.44969177246094
+
+/common_use/fx:                       387.229248046875
+
+/common_use/fy:                       387.229248046875
+
+#[track_manager]
+/track_manager/ReplanTimeHorizon:     0      #从当前位置算起,开始重规划多长时间后的轨迹,单位毫秒,此值需高于重规划时间
+
+/track_manager/ReplanFreq:            10       #每秒钟轨迹重规划的次数:hz
+
+/track_manager/ReplanThresDist:       0.5      #无人机执行完多长距离值开始重规划
+
+/track_manager/DisplayDist:           0.01      #无人机执行完多长距离值开始重规划
+
+/track_manager/Radius:                2.5
+
+/track_manager/PrintFreq:             0.5      #打印消息的时间间隔ROS_WARN_THROTTLE等,单位秒
+
+#[path_planning]
+/path_planning/radiusMin:             2.5       #撒点的区域半径最小值
+
+/path_planning/radiusMax:             5.5       #撒点的区域半径最小值
+
+/path_planning/viewptSampleNum:       30        #针对某个观测点撒点的个数
+
+/path_planning/occluCheckNum:         15
+
+/path_planning/OmegaDist:             5.0       #Edge的代价
+
+/path_planning/OmegaYaw:              1.0       #Edge的代价
+
+/path_planning/OmegaOcclu:            1.0       #Node的代价
+
+/path_planning/OmegaTopo:             10.0     #Edge的代价
+
+/path_planning/ConstrAngle:           50.0      #相邻观测点与相邻预测点之间夹角大于此值,就会进行惩罚; 单位角度
+
+/path_planning/OcclCheckNum:          10
+
+/path_planning/HFOV:                  90        #水平FOV,用于occlu计算metric
+
+/path_planning/VFOV:                  68        #竖直FOV,用于occlu计算metric
+
+#[traj_optimize]
+/traj_optimize/PolyMaxDist:           1.5       #生成SFC时,单个前端生成的轨迹点最长距离限制，超过此值就会一分为二
+
+/traj_optimize/PolyInflaSize:         1.0       #生成SFC时,单个前端生成的轨迹线段朝各个方向膨胀的尺寸，遇到点云就停，不然会在该方向维持距离最大值PolyInflaSize
+
+/traj_optimize/VelMax:                2.5       #优化时无人机最大速度限制   
+
+/traj_optimize/AccMax:                3.0       #优化时无人机最大速度限制   
+
+/traj_optimize/WeightPos:             1.0       #优化时无人机最大速度限制   
+
+/traj_optimize/WeightVel:             1.0       #优化时无人机最大速度限制   
+
+/traj_optimize/WeightAcc:             1.0       #优化时无人机最大速度限制   
+
+/traj_optimize/WeightT:               1.0       #优化时无人机最大速度限制   
+
+/traj_optimize/WeightTD:              100.0       #跟踪距离惩罚项权重
+
+/traj_optimize/WeightRA:              0.0     
+
+/traj_optimize/CheckPointNum:         15        #优化时每段轨迹上检测点的个数 
+
+/traj_optimize/SmoothFactor:          0.01      #优化时惩罚函数大于此值 即进行惩罚,默认0.01
+
+/traj_optimize/RelCostTol:            1.0e-5    #优化时惩罚函数大于此值 即进行惩罚,默认0.01
+
+/traj_optimize/TrackingDistMin:       3.0       #跟踪距离最小值
+
+/traj_optimize/TrackingDistMax:       5.0       #跟踪距离最大值
+
+/traj_optimize/relativeAngleThr:      1.046     #(30°,pai不能直接用)无人机当前位置与预测位置向量 与 当前所在观测区域中线向量 之间夹角不小于此值
+
+/traj_optimize/LengthPerPiece:        0.3       #期望每段轨迹的长度,如果想轨迹段数多一些,则此数字小一些
+
+/traj_optimize/MaxDist:               2.0
+
+/traj_optimize/BoxWidth:              2.0
+
+/traj_optimize/desired_dist:          2.0
+
+/traj_optimize/tolerance_d:           0.3
+
+/traj_optimize/theta_clearance:       0.1
+
+#[traget_planner]
+/target_planner/max_vel:              1.2
+
+/target_planner/max_acc:              1.0
+
+#[map_generator]
+/map_generator/sensing_rate:          3
+
+/map_generator/sensing_range:         20.0
+
+/target_manager/MapBound:             [-25.0, -25.0, 0.0, 25.0, 25.0, 5.0]   #全局地图边界尺寸,min_xyz,max_xyz
+
+/target_manager/DilateRadius:         0.5      #全局地图膨胀半径
+
+#[target_prediction]
+/target_prediction/PolyOrder:         5        #轨迹预测时采用的多项式次数
+
+/target_prediction/SampleInterval:    250      #间隔多少毫秒采样一个观测点进行存储
+
+/target_prediction/MaxPastObserNum:   8        #轨迹预测时采用的过去点的个数
+  
+/target_prediction/MaxFurtPredicNum:  6        #轨迹预测时预测未来点的个数
+
+/target_prediction/DistConstraint:    1.0      #此值由于限制预测队列和观测队列中相邻元素的距离,主要用于起始阶段和结束阶段预测点乱飘的问题
+#[odi_construct]
+/odi_construct/minCellInCluster:      5        #不低于此数目的cell连在一起才算cluster
+
+/odi_construct/DownSample:            3.0      #未使用
+
+/odi_construct/RadiusThres:           1.5      #计算环境复杂度时,考虑的距离目标的半径范围内的障碍物
+
+/odi_construct/HeightCostant:         1.0      #预测位置高度 ± 此值,作为高度方向检测障碍物有无的范围
+
+/odi_construct/CornerHorizonDist:     1.2      #检测corner时,考虑此范围内的obscluster的AABB
+
+/odi_construct/CornerZDist:           0.8      #检测corner时,考虑此范围内的obscluster的AABB
+
+/odi_construct/Omega_gamma:           0.5      #计算障碍物复杂度时各个代价项的权重矩阵
+ 
+/odi_construct/Omega_d:               0.5      #计算障碍物复杂度时各个代价项的权重矩阵
+
+#[map_ros]
+/map_ros/depth_filter_mindist:        0.3
+
+/map_ros/depth_filter_margin:         2
+
+/map_ros/k_depth_scaling_factor:      1000.0
+
+/map_ros/skip_pixel:                  2
+
+/map_ros/esdf_slice_height:           0.3
+
+/map_ros/visualization_truncate_height:   10.09
+
+/map_ros/visualization_truncate_low:  -2.0
+
+/map_ros/show_occ_time:               false
+
+/map_ros/show_esdf_time:              false
+
+/map_ros/show_all_map:                true
+
+/map_ros/frame_id:                   "world"
+
+/map_ros/use_depth_pose:              false      #使用何种cloud/depth + 里程计方式, 只能有一个true
+
+/map_ros/use_depth_odom:              true       
+
+/map_ros/use_cloud_pose:              false      
+
+/map_ros/use_cloud_odom:              false      
+
+#[sdf_map]
+/sdf_map/p_hit:                       0.65
+
+/sdf_map/p_miss:                      0.35
+
+/sdf_map/p_min:                       0.12
+
+/sdf_map/p_max:                       0.90
+
+/sdf_map/p_occ:                       0.20      #默认0.8,p_occ = 0.2占用一次就更新为占用
+
+/sdf_map/min_ray_length:              0.4
+
+/sdf_map/virtual_ceil_height:         -10
+
+/sdf_map/optimistic:                  true      #关键参数,否则地图将翻转
+ 
+/sdf_map/signed_dist:                 true
+
+/sdf_map/box_min_x:                   -20.0     #此值决定全局地图的大小
+
+/sdf_map/box_min_y:                   -20.0
+ 
+/sdf_map/box_min_z:                   -1.0
+
+/sdf_map/box_max_x:                   25.0
+
+/sdf_map/box_max_y:                   25.0
+
+/sdf_map/box_max_z:                   5.0
+
+/sdf_map/obstacles_inflation:         0.00     #数据是double类型
+
+/sdf_map/local_bound_inflate:         0.5
+
+/sdf_map/local_map_margin:            50
+
+/sdf_map/ground_height:               -1.0
+
+/sdf_map/default_dist:                -1.0
+
+#[local_sensing]
+# /local_sensing/sensing_horizon:       5.5     #深度图中的点与相机位置的距离小于此值才会被保留,大于的不在感知范围内此值剔除;
+
+/local_sensing/depthpub_rate:         10      #单位Hz,每秒发布多少帧深度图
+
+/local_sensing/estimation_rate:       30      #发布相机位姿的频率
+
+/local_sensing/cam_width:             640      #发布相机位姿的频率
+
+/local_sensing/cam_height:            480      #发布相机位姿的频率
+
+#[map_generator]
+/map_generator/map_file:              "/home/zqx/gcopter/src/map_generator/config/sim1.yaml"

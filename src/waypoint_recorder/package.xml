@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>waypoint_recorder</name>
+  <version>0.0.1</version>
+  <description>The waypoint_recorder package for recording and visualizing waypoints in RViz</description>
+
+  <maintainer email="you@example.com">Your Name</maintainer>
+  <license>BSD</license>
+
+  <!-- 必需的依赖项 -->
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>roscpp</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>nav_msgs</build_depend>
+  <build_depend>visualization_msgs</build_depend>
+  <build_depend>std_msgs</build_depend>
+
+  <exec_depend>roscpp</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+
+  <export>
+    <!-- 其他依赖项可以在此处添加 -->
+  </export>
+</package>

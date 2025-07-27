@@ -1,0 +1,204 @@
+#[common_use]
+/common_use/map_size_x:               50.0
+
+/common_use/map_size_y:               50.0
+
+/common_use/map_size_z:               5.0
+
+/common_use/resolution:               0.15
+
+/common_use/sensing_range:            6.0               #/local_sensing/sensing_horizon, /map_ros/depth_filter_maxdist, /sdf_map/max_ray_length, /odom_visualization/max_dis_
+
+/common_use/cx:                       321.04638671875   
+
+/common_use/cy:                       243.44969177246094
+
+/common_use/fx:                       387.229248046875
+
+/common_use/fy:                       387.229248046875
+
+#[track_manager]
+/track_manager/ReplanTimeHorizon:     30      
+
+/track_manager/ReplanFreq:            10       
+
+/track_manager/ReplanThresDist:       0.5      
+
+#[path_planning]
+/path_planning/radiusMin:             2.0       
+
+/path_planning/radiusMax:             4.0       
+
+/path_planning/viewptSampleNum:       12        
+
+/path_planning/occluCheckNum:         15
+
+/path_planning/omegaOccl:             1.0
+
+/path_planning/omegaDist:             1.0
+
+/path_planning/omegaYaw:              1.0
+
+#[traj_optimize]
+/traj_optimize/PolyMaxDist:           2.0       
+
+/traj_optimize/PolyInflaSize:         1.5       
+
+/traj_optimize/VelMax:                3.5       
+
+/traj_optimize/AccMax:                3.5     
+
+/traj_optimize/WeightPos:             1.0       
+
+/traj_optimize/WeightVel:             0.0    
+
+/traj_optimize/WeightAcc:             0.0       
+
+/traj_optimize/WeightT:               0.0       
+
+/traj_optimize/WeightTD:              0.1      
+
+/traj_optimize/WeightRA:              0.0     
+
+/traj_optimize/CheckPointNum:         15        
+
+/traj_optimize/SmoothFactor:          0.01      
+
+/traj_optimize/RelCostTol:            1.0e-5   
+
+/traj_optimize/TrackingDistMin:       2.0       
+
+/traj_optimize/TrackingDistMax:       5.0       
+
+/traj_optimize/relativeAngleThr:      1.046     
+
+/traj_optimize/LengthPerPiece:        0.5       
+
+/traj_optimize/OptDelta:              0.2
+
+/traj_optimize/desired_dis:           3.0
+
+/traj_optimize/tolerance_d:           0.2
+
+/traj_optimize/theta_clearance:       0.2
+
+#[traget_planner]
+/target_planner/max_vel:              0.5
+
+/target_planner/max_acc:              0.5
+
+#[map_generator]
+/map_generator/sensing_rate:          3
+
+/map_generator/sensing_range:         20.0
+
+/target_manager/MapBound:             [-25.0, -25.0, 0.0, 25.0, 25.0, 5.0]   
+
+/target_manager/DilateRadius:         0.5      
+
+#[target_prediction]
+/target_prediction/PolyOrder:         5        
+
+/target_prediction/SampleInterval:    300      
+
+/target_prediction/MaxPastObserNum:   10       
+  
+/target_prediction/MaxFurtPredicNum:  10     
+
+#[odi_construct]
+/odi_construct/minCellInCluster:      1       
+
+/odi_construct/DownSample:            3        
+
+/odi_construct/RadiusThres:           5.0    
+
+/odi_construct/HeightCostant:         1.0   
+ 
+/odi_construct/Omega_gamma:           0.5    
+ 
+/odi_construct/Omega_d:               0.5     
+
+#[map_ros]
+/map_ros/depth_filter_mindist:        0.3
+
+/map_ros/depth_filter_margin:         2
+
+/map_ros/k_depth_scaling_factor:      1000.0
+
+/map_ros/skip_pixel:                  2
+
+/map_ros/esdf_slice_height:           0.3
+
+/map_ros/visualization_truncate_height:   10.09
+
+/map_ros/visualization_truncate_low:  -2.0
+
+/map_ros/show_occ_time:               false
+
+/map_ros/show_esdf_time:              false
+
+/map_ros/show_all_map:                true
+
+/map_ros/frame_id:                   "world"
+
+/map_ros/use_depth_pose:              false      
+
+/map_ros/use_depth_odom:              true       
+
+/map_ros/use_cloud_pose:              false      
+
+/map_ros/use_cloud_odom:              false      
+
+#[sdf_map]
+/sdf_map/p_hit:                       0.65
+
+/sdf_map/p_miss:                      0.35
+
+/sdf_map/p_min:                       0.12
+
+/sdf_map/p_max:                       0.90
+
+/sdf_map/p_occ:                       0.15      
+
+/sdf_map/min_ray_length:              0.4
+
+/sdf_map/virtual_ceil_height:         -10
+
+/sdf_map/optimistic:                  true    
+ 
+/sdf_map/signed_dist:                 true
+
+/sdf_map/box_min_x:                   -25.0  
+
+/sdf_map/box_min_y:                   -25.0
+ 
+/sdf_map/box_min_z:                   -5.0
+
+/sdf_map/box_max_x:                   25.0
+
+/sdf_map/box_max_y:                   25.0
+
+/sdf_map/box_max_z:                   5.0
+
+/sdf_map/resolution:                  0.15
+
+/sdf_map/obstacles_inflation:         0.0    
+
+/sdf_map/local_bound_inflate:         0.5
+
+/sdf_map/local_map_margin:            50
+
+/sdf_map/ground_height:               -1.0
+
+/sdf_map/default_dist:                -1.0
+
+#[local_sensing]
+/local_sensing/sensing_horizon:       6.0     
+
+/local_sensing/depthpub_rate:         10   
+
+/local_sensing/estimation_rate:       30     
+
+/local_sensing/cam_width:             640      
+
+/local_sensing/cam_height:            480     

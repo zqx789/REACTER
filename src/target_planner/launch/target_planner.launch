@@ -1,0 +1,3 @@
+<launch>
+    <node pkg="target_planner" name="target_planner" type="target_planner" output="screen" required="true"/>
+</launch>

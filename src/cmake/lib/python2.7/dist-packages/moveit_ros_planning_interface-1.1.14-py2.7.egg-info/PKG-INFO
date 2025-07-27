@@ -1,0 +1,11 @@
+Metadata-Version: 1.2
+Name: moveit-ros-planning-interface
+Version: 1.1.14
+Summary: Components of MoveIt that offer simpler interfaces to planning and execution
+Home-page: http://moveit.ros.org
+Author: Ioan Sucan
+Author-email: isucan@google.com
+Maintainer: Michael Ferguson <mferguson@fetchrobotics.com>, Michael Görner <me@v4hn.de>, MoveIt Release Team <moveit_releasers@googlegroups.com>
+License: BSD
+Description: UNKNOWN
+Platform: UNKNOWN

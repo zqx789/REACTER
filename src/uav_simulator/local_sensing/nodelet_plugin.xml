@@ -1,0 +1,5 @@
+<library path="lib/liblocal_sensing_nodelet">
+  <class name="local_sensing/Nodelet" type="local_sensing::Nodelet" base_class_type="nodelet::Nodelet">
+    <description></description>
+  </class>
+</library>

@@ -1,0 +1,8 @@
+<launch>
+    <node pkg="map_generator" name="manual_map_generating" type="manual_map_generating" output="screen" required="true">
+         <param name="sensing/radius"        value="3.0" />
+         <remap from="~odometry"             to="/odom" />                          
+         <remap from="~manual_global_cloud"  to="/mock_map"/>           
+    </node>
+
+</launch>

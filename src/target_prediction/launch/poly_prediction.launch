@@ -1,0 +1,7 @@
+<launch>
+    <node pkg="target_prediction" name="poly_curve_predict" type="poly_curve_predict" output="screen" required="true">
+            <remap from="/target"     to="/target/odom"/>      <!-- in -->                             
+    </node>
+    <!-- <node name="rviz" pkg="rviz" type="rviz" args="-d $(find target_prediction)/config/poly_prediction.rviz" /> -->
+
+</launch>

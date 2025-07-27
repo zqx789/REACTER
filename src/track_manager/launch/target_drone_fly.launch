@@ -1,0 +1,49 @@
+<launch>
+    <group ns = "target">
+        <node pkg="waypoint_recorder" name="waypoint_recorder" type="waypoint_recorder_node" output="screen" required="true">
+            <remap from="~manual_input_waypoints"  to="manual_input_waypoints"/>                               
+        </node>
+
+        <node pkg="target_planner" name="target_planner_node" type="target_planner_node" output="screen" required="true">
+            <remap from="~manual_input_waypoints"  to="manual_input_waypoints"/>      <!--in--> 
+            <remap from="~trajectory"              to="trajectory"/>                  <!--out--> 
+        </node>
+        
+        <node pkg="traj_server" name="traj_server" type="traj_server" output="screen" required="true">
+            <remap from="~trajectory"              to="trajectory"/>        <!--in--> 
+            <remap from="~position_cmd"            to="position_cmd"/>      <!--out--> 
+        </node>
+
+        <node pkg="nodelet" type="nodelet" name="manager" args="manager" output="screen">  
+            <param name="num_worker_threads" value="16"/>
+        </node>
+
+        <node pkg="nodelet" type="nodelet" name="so3_controller" args="load so3_controller/Nodelet manager" output="screen">
+            <rosparam file="$(find uav_simulator)/config/so3_controller.yaml"/>
+            <remap from="~position_cmd"     to="position_cmd"/>                     <!-- in -->
+            <remap from="~odom"             to="odom"/>                             <!-- in -->
+            <remap from="~imu"              to="imu" />                             <!-- in -->
+            <remap from="~so3cmd"           to="so3cmd"/>                           <!-- out -->
+        </node>
+
+        <node pkg="nodelet" type="nodelet" name="so3_quadrotor" args="load so3_quadrotor/Nodelet manager" output="screen">
+            <rosparam file="$(find uav_simulator)/config/so3_quadrotor.yaml"/>
+            <param name="init_x"             value="1.5" />
+            <param name="init_y"             value="-1.0" />
+            <param name="init_z"             value="0.0" />
+            <remap from="~so3cmd"            to="so3cmd"/>                           <!-- in -->
+            <remap from="~odom"              to="odom"/>                             <!-- out -->
+            <remap from="~imu"               to="imu" />                             <!-- out -->
+            <remap from="~vis"               to="vis"/>
+        </node>
+        
+        <node pkg="odom_visualization" name="odom_visualization" type="odom_visualization" output="screen">
+            <remap from="~odom"               to="odom" />
+            <param name="robot_scale"         value="0.0015"/>
+        </node>
+    </group>
+
+    <!-- <node name="rviz" pkg="rviz" type="rviz" args="-d $(find track_manager)/config/target_drone_fly.rviz" /> -->
+
+
+</launch>

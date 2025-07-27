@@ -1,0 +1,5 @@
+<launch>
+    <node pkg="uav_utils" type="pub_los" name="pub_los" output="screen"/>
+</launch>
+
+

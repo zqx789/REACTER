@@ -1,0 +1,8 @@
+prefix=/home/zqx/moveit/install_isolated
+
+Name: moveit_resources_dual_panda_moveit_config
+Description: Description of moveit_resources_dual_panda_moveit_config
+Version: 0.8.3
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

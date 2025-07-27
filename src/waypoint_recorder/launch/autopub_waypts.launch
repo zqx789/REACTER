@@ -1,0 +1,7 @@
+<launch>
+    <!-- extract waypoints from ../config/target_waypts.yaml -->
+    <param name="goal_yaml_path" value="$(find waypoint_recorder)/config/target_waypts.yaml" />
+
+    <!-- activate goal_publisher node -->
+    <node name="goal_publisher" pkg="waypoint_recorder" type="goal_publisher_node" output="screen"/>
+</launch>
