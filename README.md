@@ -1,4 +1,4 @@
-# REACTER:Perception-Informed Trajectory Planner for Aerial Tracking in Cluttered Environments
+# REACTER: Perception-Informed Adaptive Tracker in Cluttered Environments
 
 <div align="center">
     <img src="misc/overall.gif" width = 95% >
