@@ -1,0 +1,76 @@
+<!-- Headless copy of src/track_manager/launch/reacter.launch (OSRR replication):
+     identical nodes and parameters, minus rviz and the two rqt_plot windows. -->
+<launch>
+     <include file="$(find track_manager)/launch/target_drone_fly.launch"/>  
+
+
+     <node pkg="mockamap" type="mockamap_node" name="mockamap_node" output="screen">
+          <param name="seed" type="int" value="1500"/>                   <!-- 1024 -->
+          <param name="sensing_range" type="double" value="5.0"/>
+          <param name="update_freq" type="double" value="1.0"/>
+          <param name="resolution" type="double" value="0.15"/>
+          <param name="x_length" type="int" value="30"/>
+          <param name="y_length" type="int" value="15"/>
+          <param name="z_length" type="int" value="5"/>
+          <param name="type" type="int" value="1"/>
+          <param name="complexity"    type="double" value="0.025"/>
+          <param name="fill"          type="double" value="0.026"/>
+          <param name="fractal"       type="int"    value="2"/> 
+          <param name="attenuation"   type="double" value="0.4"/>
+          <remap from="/mock_map"    to="/manual_global_cloud"/>
+     </node>
+
+     <node pkg="traj_server" name="traj_server" type="traj_server" output="screen" required="true">
+          <remap from="~trajectory"             to="poly_trajectory"/>        <!--in--> 
+          <remap from="~position_cmd"           to="position_cmd"/>           <!--out--> 
+     </node>
+
+
+     <node pkg="nodelet" type="nodelet" name="manager" args="manager" output="screen">  
+          <param name="num_worker_threads" value="16"/>
+     </node>
+
+
+     <node pkg="nodelet" type="nodelet" name="so3_controller" args="load so3_controller/Nodelet manager" output="screen">
+          <rosparam file="$(find uav_simulator)/config/so3_controller.yaml"/>
+          <remap from="~position_cmd"      to="position_cmd"/>                   <!-- in -->
+          <remap from="~odom"              to="odom"/>                           <!-- in -->
+          <remap from="~imu"               to="imu" />                           <!-- in -->
+          <remap from="~so3cmd"            to="so3cmd"/>                         <!-- out -->
+     </node>
+
+
+
+     <node pkg="nodelet" type="nodelet" name="so3_quadrotor" args="load so3_quadrotor/Nodelet manager" output="screen">
+          <rosparam file="$(find uav_simulator)/config/so3_quadrotor.yaml"/>
+          <param name="init_x"             value="0.0" />
+          <param name="init_y"             value="0.0" />
+          <param name="init_z"             value="1.2" />
+          <remap from="~so3cmd"            to="so3cmd"/>                           <!-- in -->
+          <remap from="~odom"              to="odom"/>                             <!-- out -->
+          <remap from="~imu"               to="imu" />                             <!-- out -->
+          <remap from="~vis"               to="vis"/>
+     </node>
+
+     <node pkg="nodelet" type="nodelet" name="local_sensing" args="load local_sensing/Nodelet manager" output="screen">
+          <remap from="~global_map"        to="manual_global_cloud"/>                <!-- in  -->
+          <remap from="~odometry"          to="odom"/>                               <!-- in  -->  
+          <remap from="~depth"             to="depth"/>                              <!-- out -->
+          <remap from="~rendered_pcl"      to="rendered_pcl"/>                       <!-- out -->
+     </node>
+
+     <node pkg="track_manager" type="track_manager_node" name="track_manager" output="screen">
+          <rosparam file="$(find track_manager)/config/track_manager.yaml" command="load" ns="/"/>
+          <remap from="~depth"             to="depth"/>                              <!-- in -->            
+          <remap from="~odom"              to="odom"/>                               <!-- in -->
+          <remap from="~global_cloud"      to="/manual_global_cloud"/>               <!-- in -->
+          <remap from="~poly_trajectory"   to="poly_trajectory"/>                    <!-- out-->                   
+     </node>
+
+
+     <node pkg="odom_visualization" name="odom_visualization" type="odom_visualization" output="screen">
+          <remap from="~odom"              to="odom" />
+          <param name="robot_scale"        value="0.002"/>
+     </node>
+      
+     </launch>
