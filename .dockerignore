@@ -1,0 +1,6 @@
+.git
+misc
+src/cmake/lib
+src/cmake/include
+build
+devel
